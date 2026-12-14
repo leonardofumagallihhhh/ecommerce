@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogo Prodotti</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Verdana, sans-serif;
+            background-color: #e8e8e8;
+        }
+
+        header {
+            padding: 25px;
+            text-align: center;
+            background-color: #222;
+            color: #fff;
+        }
+
+        main {
+            margin: 40px auto;
+            width: 80%;
+        }
+
+        #elencoProdotti {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .scheda {
+            width: 220px;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            background-color: #fff;
+            border-radius: 8px;
+        }
+
+        .immagine {
+            display: block;
+            margin: 0 auto 15px;
+            width: 100%;
+            height: 160px;
+            object-fit: contain;
+        }
+
+        .costo {
+            font-weight: bold;
+            color: #1a7f1a;
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 12px 22px;
+            border: none;
+            background-color: #222;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #666;
+        }
+    </style>
+
+    <script>
+        function mostraProdotti() {
+            const lista = JSON.parse(localStorage.getItem("listaProdotti")) || [];
+            const box = document.getElementById("elencoProdotti");
+
+            box.innerHTML = "";
+
+            for (let k = 0; k < lista.length; k++) {
+                box.innerHTML +=
+                    "<div class='scheda'>" +
+                    "<img class='immagine' src='" + lista[k].immagine + "'>" +
+                    "<h3>" + lista[k].nome + "</h3>" +
+                    "<p class='costo'>€ " + lista[k].prezzo + "</p>" +
+                    "</div>";
+            }
+        }
+
+        function tornaIndietro() {
+            window.location.href = "index.html";
+        }
+    </script>
+</head>
+
+<body onload="mostraProdotti()">
+
+    <header>
+        <h1>Catalogo Prodotti</h1>
+    </header>
+
+    <main>
+        <div id="elencoProdotti"></div>
+
+        <button onclick="tornaIndietro()">Torna indietro</button>
+    </main>
+
+</body>
+</html>

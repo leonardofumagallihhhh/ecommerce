@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Negozio Online</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Verdana, sans-serif;
+            background-color: #e8e8e8;
+        }
+
+        header {
+            padding: 25px;
+            text-align: center;
+            background-color: #222;
+            color: #fff;
+        }
+
+        main {
+            margin: 40px auto;
+            width: 70%;
+            padding: 25px;
+            background-color: #fff;
+            border-radius: 8px;
+        }
+
+        input {
+            display: block;
+            margin: 12px 0;
+            padding: 12px;
+            width: 90%;
+        }
+
+        button {
+            padding: 12px 22px;
+            border: none;
+            background-color: #222;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #666;
+        }
+    </style>
+
+    <script>
+        function inserisciProdotto() {
+            const campoNome = document.getElementById("nomeProdotto");
+            const campoPrezzo = document.getElementById("prezzoProdotto");
+            const campoImmagine = document.getElementById("immagineProdotto");
+
+            if (campoNome.value === "" || campoPrezzo.value === "" || campoImmagine.value === "") {
+                alert("Compila tutti i campi!");
+                return;
+            }
+
+            let lista = JSON.parse(localStorage.getItem("listaProdotti"));
+
+            if (!Array.isArray(lista)) {
+                lista = [];
+            }
+
+            const nuovo = {
+                nome: campoNome.value,
+                prezzo: campoPrezzo.value,
+                immagine: campoImmagine.value
+            };
+
+            lista.push(nuovo);
+            localStorage.setItem("listaProdotti", JSON.stringify(lista));
+
+            alert("Prodotto inserito!");
+
+            campoNome.value = "";
+            campoPrezzo.value = "";
+            campoImmagine.value = "";
+        }
+
+        function vaiAiProdotti() {
+            window.location.href = "prodotti.html";
+        }
+    </script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Negozio Online</h1>
+    </header>
+
+    <main>
+        <h2>Nuovo prodotto</h2>
+        <input type="text" id="nomeProdotto" placeholder="Nome del prodotto">
+        <input type="number" id="prezzoProdotto" placeholder="Prezzo">
+        <input type="text" id="immagineProdotto" placeholder="Link immagine">
+        <button onclick="inserisciProdotto()">Inserisci</button>
+        <button onclick="vaiAiProdotti()">Vedi prodotti</button>
+    </main>
+
+</body>
+</html>
